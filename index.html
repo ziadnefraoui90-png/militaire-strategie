@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20164f">
+  <meta name="description" content="MILITAIRE STRATÉGIE, une encyclopédie interactive et sourcée des forces armées françaises.">
+  <title>MILITAIRE STRATÉGIE — Encyclopédie</title>
+  <link rel="preload" as="image" href="assets/hero-soldats.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="intro" id="intro" aria-label="Introduction cinématique">
+    <video class="intro__video" id="intro-video" muted playsinline preload="none" poster="assets/rafale.jpg" aria-hidden="true">
+      <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/Atlantic_Trident_2017_-_Ready_to_fight.webm/Atlantic_Trident_2017_-_Ready_to_fight.webm.480p.vp9.webm" type="video/webm">
+    </video>
+    <div class="intro__fallback" aria-hidden="true"><span class="intro__plane">✈</span></div>
+    <div class="intro__title"><span>UNE HISTOIRE, DES ENGAGEMENTS</span><strong>MILITAIRE<br>STRATÉGIE</strong></div>
+    <a class="media-credit intro__credit" href="https://commons.wikimedia.org/wiki/File:Atlantic_Trident_2017_-_Ready_to_fight.webm" target="_blank" rel="noopener noreferrer">Vidéo : U.S. Air Force · domaine public (États-Unis) ↗</a>
+  </div>
+
+  <div class="site-shell" id="site">
+    <header class="topbar">
+      <a class="brand" href="#accueil" data-view="accueil" aria-label="MILITAIRE STRATÉGIE, accueil">
+        <span class="brand__mark">MS</span>
+        <span class="brand__text">MILITAIRE <b>STRATÉGIE</b><small>ENCYCLOPÉDIE FRANÇAISE</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#accueil" data-view="accueil" class="is-active">Accueil</a>
+        <a href="#branches" data-view="branches">Branches</a>
+        <a href="#metiers" data-view="metiers">Métiers</a>
+        <a href="#grades" data-view="grades">Grades</a>
+        <a href="#histoire" data-view="histoire">Histoire</a>
+        <a href="#favoris" data-view="favoris">Favoris <span class="favorite-count" id="favorite-count">0</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero__copy">
+          <span class="eyebrow"><span class="eyebrow__dot"></span> REPÈRES • HISTOIRE • ENGAGEMENT</span>
+          <h1>Comprendre les forces<br>armées <em>françaises.</em></h1>
+          <p>Une encyclopédie claire pour découvrir les branches, les métiers, les compétences utiles, les conditions d’accès et l’histoire militaire.</p>
+          <form class="search search--hero" id="search-form" role="search">
+            <label class="sr-only" for="site-search">Rechercher dans l’encyclopédie</label>
+            <span class="search__icon" aria-hidden="true">⌕</span>
+            <input id="site-search" type="search" placeholder="Rechercher un métier, un grade, un équipement…" autocomplete="off">
+            <button type="submit" aria-label="Lancer la recherche">Explorer <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="hero__links">
+            <button class="text-link" type="button" data-view="branches">Découvrir les branches <span>→</span></button>
+            <span class="hero__note">100 % gratuit · sans compte · Sources officielles</span>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <img src="assets/hero-soldats.png" alt="Soldats en tenue progressant dans un paysage désertique" fetchpriority="high">
+          <div class="hero__visual-shade"></div>
+          <div class="hero__caption"><span>01 / ARMÉE DE TERRE</span><b>L’engagement sur le terrain</b></div>
+          <div class="hero__badge"><span class="hero__badge-icon">✦</span><span>EXPLORER<br><b>LES REPÈRES</b></span></div>
+          <span class="media-credit hero__media-credit">Image fournie par l’utilisateur</span>
+        </div>
+        <div class="hero__scroll"><span></span> DÉFILER POUR EXPLORER</div>
+      </section>
+
+      <section class="section branches-section" id="branches-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">LES COMPOSANTES</span><h2>Quatre univers,<br><em>une même histoire.</em></h2></div>
+          <p>Explorez chaque branche et retrouvez des fiches de repères, des compétences à développer et des informations pour préparer une candidature.</p>
+        </div>
+        <div class="branch-grid" id="branch-grid"></div>
+      </section>
+
+      <section class="section explore-section" id="explore-section">
+        <div class="section-heading section-heading--compact">
+          <div><span class="eyebrow" id="results-eyebrow">LA BIBLIOTHÈQUE</span><h2 id="results-title">À découvrir <em>maintenant.</em></h2></div>
+          <button type="button" class="text-link" data-view="tout">Voir toute l’encyclopédie <span>→</span></button>
+        </div>
+        <div class="filter-row" id="filter-row" aria-label="Filtrer les fiches"></div>
+        <div class="results-meta"><span id="results-count"></span><button type="button" class="clear-search" id="clear-search">Effacer les filtres</button></div>
+        <div class="card-grid" id="results-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-state__symbol">⌕</span><h3>Aucun résultat pour cette recherche</h3>
+          <p>Essayez un autre mot-clé ou retirez un filtre.</p>
+          <button class="button button--light" type="button" id="empty-reset">Réinitialiser</button>
+        </div>
+      </section>
+
+      <section class="history-banner" id="histoire-banner">
+        <div class="history-banner__image" role="img" aria-label="Le porte-avions Charles de Gaulle en mer"></div>
+        <div class="history-banner__content">
+          <span class="eyebrow">REGARD HISTORIQUE</span>
+          <h2>Lire le passé.<br><em>Éclairer le présent.</em></h2>
+          <p>Une chronologie des grandes périodes et des fiches sur les conflits majeurs de l’histoire militaire française.</p>
+          <button class="button button--light" type="button" data-view="histoire">Explorer les fiches histoire <span>→</span></button>
+        </div>
+        <a class="media-credit history-banner__credit" href="https://commons.wikimedia.org/wiki/File:French_aircraft_carrier_Charles_de_Gaulle_(R91)_underway_on_24_April_2019_(190424-M-BP588-1005).jpg" target="_blank" rel="noopener noreferrer">Photo : U.S. Navy · domaine public (États-Unis) ↗</a>
+        <span class="history-banner__number">02</span>
+      </section>
+
+      <section class="history-overview" aria-labelledby="history-overview-title">
+        <div class="history-overview__heading">
+          <span class="eyebrow">CHRONOLOGIE</span>
+          <h2 id="history-overview-title">De la Gaule aux <em>armées d’aujourd’hui.</em></h2>
+          <p>Quelques repères pour traverser l’histoire militaire de la France. Avant la formation du royaume, il n’existe pas encore d’armée française au sens moderne.</p>
+        </div>
+        <ol class="history-timeline">
+          <li class="history-timeline__item"><span class="history-timeline__date">Avant le Xe siècle</span><h3>Des Gaules aux royaumes francs</h3><p>Conquête romaine, migrations et royaumes francs se succèdent sur des territoires qui formeront plus tard la France.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">987–1453</span><h3>Le royaume et la guerre de Cent Ans</h3><p>La monarchie capétienne se renforce. La guerre de Cent Ans transforme le pouvoir royal et l’organisation militaire.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1494–1648</span><h3>Guerres européennes et de Religion</h3><p>Guerres d’Italie, conflits religieux et guerre de Trente Ans accompagnent l’évolution des armées royales.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1661–1715</span><h3>L’État et l’armée de Louis XIV</h3><p>Les forces royales se développent et se structurent; l’administration militaire, les ingénieurs et les fortifications prennent une place croissante.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1789–1815</span><h3>Révolution et Empire</h3><p>La Révolution bouleverse l’armée et proclame la levée en masse en 1793. Les guerres révolutionnaires puis napoléoniennes s’achèvent après Waterloo.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1870–1914</span><h3>République et réorganisation</h3><p>Après la guerre de 1870–1871, la République réforme ses forces et le service militaire.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1914–1918</span><h3>La Première Guerre mondiale</h3><p>La guerre mobilise toute la société. La Marne, Verdun et d’autres batailles marquent le conflit; l’armistice est signé le 11 novembre 1918.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1939–1945</span><h3>La Seconde Guerre mondiale</h3><p>Après la défaite de 1940, la France libre et la Résistance poursuivent le combat aux côtés des Alliés jusqu’à la Libération.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1946–1962</span><h3>Décolonisation et conflits</h3><p>Les guerres d’Indochine et d’Algérie accompagnent la fin de l’empire colonial français et la naissance de nouveaux États.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">1962–1996</span><h3>Guerre froide et dissuasion</h3><p>La France adapte ses forces dans le contexte de la guerre froide et développe sa dissuasion nucléaire.</p></li>
+          <li class="history-timeline__item"><span class="history-timeline__date">Depuis 1996</span><h3>Une armée professionnelle</h3><p>La professionnalisation transforme les armées; elles poursuivent leurs missions de défense et participent à des opérations nationales et internationales.</p></li>
+        </ol>
+        <p class="history-overview__note">Cette chronologie présente des jalons, pas une liste exhaustive. Les fiches donnent davantage de contexte; consulte aussi <a href="https://www.cheminsdememoire.gouv.fr/" target="_blank" rel="noopener noreferrer">Chemins de mémoire</a> et le <a href="https://www.musee-armee.fr/" target="_blank" rel="noopener noreferrer">Musée de l’Armée</a>.</p>
+      </section>
+
+      <section class="sources-strip" id="sources">
+        <div><span class="eyebrow">UNE INFORMATION À VÉRIFIER</span><h2>Les parcours évoluent.<br><em>Consultez les sources officielles.</em></h2></div>
+        <div class="source-links">
+          <a href="https://www.sengager.fr/" target="_blank" rel="noopener noreferrer">Armée de Terre <span>↗</span></a>
+          <a href="https://devenir-aviateur.gouv.fr/choisir-votre-metier/tous-nos-domaines-et-metiers" target="_blank" rel="noopener noreferrer">Armée de l’Air et de l’Espace <span>↗</span></a>
+          <a href="https://lamarinerecrute.gouv.fr/les-metiers/tous-les-metiers" target="_blank" rel="noopener noreferrer">Marine nationale <span>↗</span></a>
+          <a href="https://www.gendarmerie.interieur.gouv.fr/recrutement" target="_blank" rel="noopener noreferrer">Gendarmerie nationale <span>↗</span></a>
+          <a href="https://www.cheminsdememoire.gouv.fr/" target="_blank" rel="noopener noreferrer">Chemins de mémoire <span>↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand--footer" href="#accueil" data-view="accueil"><span class="brand__mark">MS</span><span class="brand__text">MILITAIRE <b>STRATÉGIE</b><small>ENCYCLOPÉDIE FRANÇAISE</small></span></a>
+      <p>Projet indépendant à vocation pédagogique. Les informations de recrutement doivent être vérifiées auprès des organismes concernés.</p>
+      <button class="footer__credits" type="button" data-open="credits">Crédits et licences des images</button>
+      <span class="footer__copy">© <span id="year"></span> MILITAIRE STRATÉGIE</span>
+    </footer>
+  </div>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
+    <div id="info-content"></div>
+  </dialog>
+
+  <noscript><p class="noscript">Activez JavaScript pour utiliser les filtres, la recherche et les fiches interactives.</p></noscript>
+</body>
+</html>
